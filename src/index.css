@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 40 20% 92%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 43 72% 52%;
+    --primary-foreground: 0 0% 2%;
+
+    --secondary: 0 0% 7%;
+    --secondary-foreground: 40 20% 92%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 43 72% 52%;
+    --accent-foreground: 0 0% 2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 43 20% 14%;
+    --input: 0 0% 10%;
+    --ring: 43 72% 52%;
+
+    --radius: 0.25rem;
+
+    --gold: 43 72% 52%;
+    --gold-light: 43 80% 65%;
+    --gold-dark: 43 65% 38%;
+    --cream: 40 30% 92%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-accent: 'Cormorant Garamond', serif;
+    --font-cursive: 'Dancing Script', cursive;
+    --font-elegant: 'Great Vibes', cursive;
+
+    --gradient-gold: linear-gradient(135deg, hsl(43 65% 38%), hsl(43 72% 52%), hsl(43 80% 65%), hsl(43 72% 52%));
+    --shadow-gold: 0 0 40px hsl(43 72% 52% / 0.2);
+    --shadow-luxury: 0 25px 80px hsl(0 0% 0% / 0.7);
+
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 43 72% 52%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 43 20% 14%;
+    --sidebar-ring: 43 72% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (max-width: 768px) {
+    a, button {
+      min-height: 44px;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .font-accent {
+    font-family: var(--font-accent);
+  }
+  .font-cursive {
+    font-family: var(--font-cursive);
+  }
+  .font-elegant {
+    font-family: var(--font-elegant);
+  }
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  .shadow-luxury {
+    box-shadow: var(--shadow-luxury);
+  }
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(43 72% 52%), transparent);
+  }
+  .gold-line-thick {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(43 65% 38%), hsl(43 72% 52%), hsl(43 80% 65%), hsl(43 72% 52%), hsl(43 65% 38%), transparent);
+  }
+  .glow-gold {
+    filter: drop-shadow(0 0 12px hsl(43 72% 52% / 0.4));
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+  .glass-card {
+    background: hsl(0 0% 5% / 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(43 20% 14%);
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
